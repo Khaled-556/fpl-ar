@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>فانتازي بالعربي — نقاطك المباشرة</title>
+    <meta name="description" content="اعرض نقاطك المباشرة وترتيبك وتشكيلة فريقك في فانتازي الدوري الإنجليزي بالعربي." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="app.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2300ff87'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' font-family='sans-serif' fill='%230a0f1c'%3E%D9%81%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">ف</span>
+          <div>
+            <h1>فانتازي بالعربي</h1>
+            <p class="brand-sub">نقاطك المباشرة، ترتيبك، وتشكيلة فريقك — من غير ما تفتح الموقع الرسمي.</p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <form id="team-form" class="search" autocomplete="off">
+          <label for="team-id">رقم فريقك في فانتازي</label>
+          <div class="search-row">
+            <input
+              id="team-id"
+              name="id"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              placeholder="مثال: 3966101"
+              aria-describedby="team-hint"
+              required
+            />
+            <button type="submit" id="submit-btn">اعرض فريقي</button>
+          </div>
+          <p id="team-hint" class="hint">
+            الرقم موجود في آخر لينك صفحة <strong>Points</strong> على
+            <a href="https://fantasy.premierleague.com" target="_blank" rel="noopener">fantasy.premierleague.com</a>.
+          </p>
+        </form>
+
+        <section id="result" aria-live="polite"></section>
+      </main>
+
+      <footer class="foot">
+        <p>
+          بيانات من FPL API غير الرسمي، بتتجاب على طول من المتصفح. الأرقام المباشرة غير مؤكدة وبتتغير لحد ما الجولة تتقفل رسميًا.
+        </p>
+        <p class="foot-dim">مش تابع للدوري الإنجليزي ولا للعبة فانتازي الرسمية.</p>
+      </footer>
+    </div>
+    <script src="fpl-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
